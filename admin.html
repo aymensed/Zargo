@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Zargo — Administration</title>
+<link rel="icon" href="images/logo.webp" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" />
+<style>
+:root{--brown:#5a2d14;--brown-dark:#3b1c0c;--beige:#f3e6d3;--beige-light:#faf3e9;--gold:#c8963e;--line:rgba(90,45,20,.16);--red:#b3261e;--green:#2e7d32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--beige);color:var(--brown-dark);font-size:15px;padding-bottom:90px}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
+header{background:var(--brown);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+header img{height:46px;background:#fff;border-radius:10px;padding:2px}
+header h1{font-size:1.15rem}
+header a{margin-left:auto;color:var(--beige);font-size:.9rem}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 16px rgba(59,28,12,.07)}
+.card h2{font-size:1.05rem;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .ar{font-size:.95rem;color:#8a5a3c;font-weight:500}
+label{display:block;font-size:.8rem;font-weight:600;color:#8a5a3c;margin:8px 0 4px}
+input[type=text],input[type=password],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--beige-light);color:var(--brown-dark)}
+input:focus,textarea:focus{outline:none;border-color:var(--brown);background:#fff}
+textarea{min-height:60px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+button,.btn{border:none;border-radius:10px;padding:10px 16px;font:600 .9rem Inter,sans-serif;cursor:pointer;background:var(--brown);color:#fff;display:inline-flex;align-items:center;gap:6px}
+button.ghost{background:var(--beige);color:var(--brown)}
+button.danger{background:#fbe9e7;color:var(--red)}
+button.small{padding:6px 10px;font-size:.8rem}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cat{padding:8px 14px;border-radius:999px;border:1.5px solid var(--brown);background:#fff;color:var(--brown);font-weight:600;cursor:pointer}
+.cat.active{background:var(--brown);color:#fff}
+.cat.off{border-style:dashed;opacity:.6}
+.gname{flex-basis:100%;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.photo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.photo img{width:200px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--beige)}
+table{width:100%;border-collapse:collapse}
+th{font-size:.75rem;text-align:left;color:#8a5a3c;padding:6px 4px;font-weight:600}
+td{padding:4px;vertical-align:middle;border-top:1px solid var(--line)}
+td input[type=text]{padding:8px 9px}
+td.act{white-space:nowrap}
+.items-table td.handle{width:34px}.items-table td:nth-child(2){min-width:190px}.items-table td:nth-child(3){min-width:120px}
+.hint{font-size:.82rem;color:#8a5a3c;margin-top:6px;line-height:1.5}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -6px 20px rgba(59,28,12,.08);z-index:5}
+.savebar button{padding:12px 22px;font-size:1rem}
+#status{font-size:.9rem;font-weight:600}
+.ok{color:var(--green)}.err{color:var(--red)}
+.pill{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--beige);color:var(--brown)}
+@media (max-width:700px){
+  .items-table thead{display:none}
+  .items-table tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+  .items-table td{border:none;padding:0}
+  .items-table td.full{grid-column:1/-1}
+  .items-table td.handle{grid-column:1/-1}
+}
+#login{min-height:calc(100vh - 74px);display:grid;place-items:center;padding:20px}
+#login .box{background:#fff;border-radius:20px;padding:28px 24px;width:min(380px,100%);text-align:center;box-shadow:0 10px 30px rgba(59,28,12,.12)}
+#login img{width:150px;margin-bottom:8px}
+#login h2{font-size:1.2rem;margin-bottom:4px}
+#login .ar{color:#8a5a3c;margin-bottom:16px}
+#login input[type=password]{margin-bottom:10px;text-align:center;font-size:1.05rem}
+#login button{width:100%;justify-content:center;padding:12px}
+.remember{display:flex !important;gap:8px;align-items:center;justify-content:center;font-weight:500 !important;margin:0 0 14px !important}
+#loginMsg{margin-top:10px;font-size:.9rem;font-weight:600}
+[hidden]{display:none !important}
+.drag{cursor:grab;color:#8a5a3c;font-size:1.2rem;padding:0 6px;user-select:none;touch-action:none}
+.cat{cursor:grab}
+.sortable-ghost{opacity:.35}
+.sortable-chosen{box-shadow:0 6px 18px rgba(59,28,12,.2)}
+.tip{font-size:.82rem;color:#8a5a3c;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<header>
+  <img src="images/logo.webp" alt="" />
+  <h1>Administration du menu <span class="ar">· لوحة التحكم</span></h1>
+  <a href="./" target="_blank">Voir le site ↗</a>
+  <button class="ghost small" id="btnLogout" style="margin-left:8px">Déconnexion</button>
+</header>
+
+<div id="login">
+  <form class="box" id="loginForm">
+    <img src="images/logo.webp" alt="" />
+    <h2>Espace administration</h2>
+    <p class="ar">دخّل كلمة السر باش تبدّل المنيو</p>
+    <input type="password" id="pwd" placeholder="Mot de passe" autocomplete="current-password" />
+    <label class="remember"><input type="checkbox" id="remember" checked /> Rester connecté sur cet appareil</label>
+    <button type="submit" id="btnLogin">Se connecter</button>
+    <p id="loginMsg" class="err"></p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+
+  <!-- infos -->
+  <div class="card">
+    <h2>1. Informations & réseaux sociaux <span class="ar">المعلومات والروابط</span></h2>
+    <div class="grid">
+      <div><label>Nom affiché</label><input type="text" data-s="name" /></div>
+      <div><label>Téléphone / WhatsApp</label><input type="text" data-s="phone" /></div>
+      <div><label>Lien Instagram</label><input type="url" data-s="instagram" placeholder="https://instagram.com/…" /></div>
+      <div><label>Lien TikTok</label><input type="url" data-s="tiktok" placeholder="https://tiktok.com/@…" /></div>
+      <div><label>Lien Facebook</label><input type="url" data-s="facebook" placeholder="https://facebook.com/…" /></div>
+      <div><label>Ville</label><input type="text" data-s="city" /></div>
+      <div><label>Monnaie</label><input type="text" data-s="currency" /></div>
+      <div><label>Phrase du bas de page</label><input type="text" data-s="footer" /></div>
+    </div>
+    <div class="photo" style="margin-top:12px">
+      <img id="logoPrev" style="width:140px;aspect-ratio:auto;object-fit:contain;background:var(--beige-light)" />
+      <div>
+        <button class="ghost" id="btnLogo">Changer le logo</button>
+        <p class="hint">PNG transparent conseillé.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- catégories -->
+  <div class="card">
+    <h2>2. Catégories <span class="ar">الأصناف</span></h2>
+    <div class="cats" id="cats"></div>
+    <p class="tip">↔ Glissez les catégories pour changer leur ordre. <span class="ar">اسحب الأصناف باش تبدّل الترتيب</span></p>
+    <button class="ghost" id="btnAddCat">+ Ajouter une catégorie <span class="ar">زيد صنف</span></button>
+  </div>
+
+  <div class="card" id="catEditor"></div>
+
+</div>
+
+<div class="savebar" id="savebar" hidden>
+  <span id="status"></span>
+  <button id="btnSave">💾 Enregistrer <span class="ar">حفظ</span></button>
+</div>
+<input type="file" id="filePick" accept="image/*" hidden />
+
+<script src="config.js"></script>
+<script src="secure.js"></script>
+<script src="sortable.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA = null, cur = 0, dirty = false;
+const pending = {};      // path -> base64 (images not yet uploaded)
+const previews = {};     // path -> dataURL
+
+/* ---------------- GitHub API ---------------- */
+const CONF = window.ZARGO_CONFIG || {};
+let TOKEN = '';
+const cfg = () => ({owner:CONF.owner, repo:CONF.repo, branch:CONF.branch||'main', token:TOKEN});
+const api = async (path, opts={}) => {
+  const c = cfg();
+  const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${path}`, {
+    ...opts, headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json', ...(opts.headers||{})}});
+  if(!r.ok){ const t = await r.text(); throw new Error(r.status + ' ' + (JSON.parse(t||'{}').message||t)); }
+  return r.json();
+};
+const b64utf8 = s => { const b = new TextEncoder().encode(s); let bin=''; for(let i=0;i<b.length;i+=0x8000) bin += String.fromCharCode(...b.subarray(i,i+0x8000)); return btoa(bin); };
+const utf8b64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')), c=>c.charCodeAt(0)));
+const connected = () => !!(CONF.owner && CONF.repo && TOKEN);
+
+async function getFile(path){
+  const c = cfg();
+  try { return await api(`/contents/${path}?ref=${encodeURIComponent(c.branch)}`); }
+  catch(e){ if(String(e.message).startsWith('404')) return null; throw e; }
+}
+async function putFile(path, base64, message){
+  const c = cfg(); const old = await getFile(path);
+  return api(`/contents/${path}`, {method:'PUT', body: JSON.stringify({message, content:base64, branch:c.branch, ...(old?{sha:old.sha}:{})})});
+}
+
+/* ---------------- status ---------------- */
+function status(msg, cls=''){ $('status').className = cls; $('status').textContent = msg; }
+function markDirty(){ dirty = true; status('Modifications non enregistrées', 'err'); }
+window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------------- load ---------------- */
+async function load(){
+  status('Chargement…');
+  try{
+    const f = await getFile('menu.json');
+    if(!f) throw new Error('menu.json introuvable');
+    DATA = JSON.parse(utf8b64(f.content));
+    DATA.settings ||= {}; DATA.categories ||= [];
+    cur = 0; dirty = false; renderAll(); status('Menu à jour ✓', 'ok');
+  }catch(e){
+    if(/^40[13]/.test(e.message)){ localStorage.removeItem('zargoToken'); sessionStorage.removeItem('zargoToken'); TOKEN=''; showApp(false); $('loginMsg').textContent = 'Accès expiré : contactez l\'administrateur du site.'; return; }
+    status('Erreur : ' + e.message, 'err');
+  }
+}
+
+/* ---------------- render ---------------- */
+const imgSrc = p => previews[p] || p;
+
+function renderAll(){ renderSettings(); renderCats(); renderEditor(); }
+
+function renderSettings(){
+  document.querySelectorAll('[data-s]').forEach(inp => {
+    inp.value = DATA.settings[inp.dataset.s] ?? '';
+    inp.oninput = () => { DATA.settings[inp.dataset.s] = inp.value; markDirty(); };
+  });
+  $('logoPrev').src = imgSrc(DATA.settings.logo || 'images/logo.webp');
+}
+
+function renderCats(){
+  let last = null, html = '';
+  const useGroups = DATA.categories.some(c => (c.group||'').trim());
+  DATA.categories.forEach((c,i) => {
+    const g = (c.group||'').trim() || 'Sans groupe';
+    if(useGroups && g !== last){ html += `<div class="gname">${esc(g)}</div>`; last = g; }
+    html += `<button class="cat ${i===cur?'active':''} ${c.hidden?'off':''}" data-i="${i}">${esc(c.title||'(sans nom)')}${c.hidden?' · masquée':''}</button>`;
+  });
+  $('cats').innerHTML = html;
+  if(window.Sortable){
+    Sortable.create($('cats'), {animation:150, draggable:'.cat', delay:180, delayOnTouchOnly:true,
+      onEnd(){
+        const order = [...$('cats').querySelectorAll('.cat')].map(b => +b.dataset.i);
+        const selected = DATA.categories[cur];
+        DATA.categories = order.map(i => DATA.categories[i]);
+        cur = DATA.categories.indexOf(selected);
+        markDirty(); renderCats();
+      }});
+  }
+  $('cats').querySelectorAll('.cat').forEach(b => b.onclick = () => { cur = +b.dataset.i; renderCats(); renderEditor(); });
+}
+
+function renderEditor(){
+  const ed = $('catEditor');
+  const c = DATA.categories[cur];
+  if(!c){ ed.innerHTML = '<p class="hint">Aucune catégorie. Ajoutez-en une.</p>'; return; }
+  const sized = c.sizes && c.sizes.length;
+  ed.innerHTML = `
+    <h2>Modifier : ${esc(c.title)} <span class="ar">تعديل الصنف</span></h2>
+    <div class="photo">
+      <img src="${esc(imgSrc(c.image||''))}" onerror="this.style.opacity=.3" />
+      <div class="row"><button class="ghost" id="btnCatImg">📷 Changer la photo</button>${c.image?'<button class="ghost small" id="btnCatImgDel">Retirer la photo</button>':''}</div>
+    </div>
+    <div class="grid" style="margin-top:8px">
+      <div><label>Nom (français)</label><input type="text" id="cTitle" value="${esc(c.title)}" /></div>
+      <div><label>Nom (arabe)</label><input type="text" id="cTitleAr" class="ar" value="${esc(c.titleAr)}" /></div>
+      <div><label>Tailles / colonnes de prix (vide = un seul prix) ex : M, L, XL</label><input type="text" id="cSizes" value="${esc((c.sizes||[]).join(', '))}" /></div>
+
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.9rem;color:var(--brown-dark)"><input type="checkbox" id="cHidden" ${c.hidden?'checked':''}/> Masquer cette catégorie sur le site <span class="ar">خبّي هاد الصنف</span></label>
+    <label>Note sous la liste (suppléments…)</label><textarea id="cNote">${esc(c.note)}</textarea>
+    <div class="row" style="margin:10px 0 16px">
+      <button class="danger small" id="cDel">🗑 Supprimer la catégorie</button>
+    </div>
+    <h2>Articles <span class="ar">المنتجات والأسعار</span></h2>
+    <p class="tip">⠿ Glissez une ligne (ou utilisez ↑ ↓) pour changer l'ordre des articles. <span class="ar">اسحب السطر باش تبدّل الترتيب</span></p>
+    <table class="items-table">
+      <thead><tr><th></th><th>Nom</th><th>Nom arabe</th>${sized ? c.sizes.map(s=>`<th>Prix ${esc(s)}</th>`).join('') : '<th>Prix</th>'}<th>Étiquette</th><th>Masqué</th><th></th></tr></thead>
+      <tbody>${(c.items||[]).map((it,i)=>`
+        <tr data-i="${i}">
+          <td class="handle"><span class="drag" title="Glisser">⠿</span></td>
+          <td class="full"><input type="text" data-f="name" value="${esc(it.name)}" placeholder="Nom" /></td>
+          <td class="full"><input type="text" data-f="ar" class="ar" value="${esc(it.ar)}" placeholder="الاسم" /></td>
+          ${sized ? c.sizes.map((s,k)=>`<td><input type="text" data-p="${k}" value="${esc((it.prices||[])[k])}" placeholder="${esc(s)}" /></td>`).join('')
+                  : `<td><input type="text" data-f="price" value="${esc(it.price)}" placeholder="Prix (DA)" /></td>`}
+          <td><input type="text" data-f="badge" value="${esc(it.badge)}" placeholder="ex: Nouveau" /></td>
+          <td><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-h ${it.hidden?'checked':''}/> masquer</label></td>
+          <td class="act full"><button class="ghost small" data-up>↑</button> <button class="ghost small" data-down>↓</button> <button class="danger small" data-del>Supprimer</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    <button class="ghost" id="addItem" style="margin-top:12px">+ Ajouter un article <span class="ar">زيد منتج</span></button>
+    <p class="hint">Prix : écrivez un nombre (ex : 450) ou un texte (ex : 350 / 450, +100). Laissez vide pour afficher « — ».</p>`;
+
+  const ch = () => markDirty();
+  $('cTitle').oninput = e => { c.title = e.target.value; ch(); renderCats(); };
+  $('cTitleAr').oninput = e => { c.titleAr = e.target.value; ch(); };
+  $('cNote').oninput = e => { c.note = e.target.value; ch(); };
+  $('cHidden').onchange = e => { if(e.target.checked) c.hidden = true; else delete c.hidden; ch(); renderCats(); };
+  $('cSizes').onchange = e => {
+    const sizes = e.target.value.split(',').map(s=>s.trim()).filter(Boolean);
+    const was = c.sizes && c.sizes.length;
+    c.sizes = sizes;
+    (c.items||[]).forEach(it => {
+      if(sizes.length){ it.prices = sizes.map((_,k)=> (it.prices||[])[k] ?? (k===0 && !was ? (it.price||'') : '')); delete it.price; }
+      else { it.price = it.price ?? (it.prices||[])[0] ?? ''; delete it.prices; }
+    });
+    if(!sizes.length) delete c.sizes;
+    ch(); renderEditor();
+  };
+  $('btnCatImg').onclick = () => pickImage(async file => {
+    const path = `images/cat-${slug(c.title)||'photo'}-${Date.now()}.jpg`;
+    const url = await resize(file, 1000, 640, 'cover', 'image/jpeg');
+    previews[path] = url; pending[path] = url.split(',')[1]; c.image = path; ch(); renderEditor();
+  });
+  $('btnCatImgDel') && ($('btnCatImgDel').onclick = () => { c.image = ''; ch(); renderEditor(); });
+  $('cDel').onclick = () => {
+    if(!confirm(`Supprimer la catégorie « ${c.title} » et tous ses articles ?`)) return;
+    DATA.categories.splice(cur,1); cur = Math.max(0,cur-1); ch(); renderCats(); renderEditor();
+  };
+  $('addItem').onclick = () => {
+    c.items ||= [];
+    c.items.push(sized ? {name:'', prices:c.sizes.map(()=> '')} : {name:'', price:''});
+    ch(); renderEditor();
+    const rows = ed.querySelectorAll('tbody tr'); rows[rows.length-1]?.querySelector('input')?.focus();
+  };
+  if(window.Sortable){
+    Sortable.create(ed.querySelector('tbody'), {animation:150, handle:'.drag', onEnd(){
+      const order = [...ed.querySelectorAll('tbody tr')].map(tr => +tr.dataset.i);
+      c.items = order.map(i => c.items[i]); ch(); renderEditor();
+    }});
+  }
+  ed.querySelectorAll('tbody tr').forEach(tr => {
+    const it = c.items[+tr.dataset.i];
+    tr.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => { const v = inp.value; if(v==='' && inp.dataset.f!=='name' && inp.dataset.f!=='price') delete it[inp.dataset.f]; else it[inp.dataset.f] = v; ch(); });
+    tr.querySelectorAll('[data-p]').forEach(inp => inp.oninput = () => { it.prices ||= []; it.prices[+inp.dataset.p] = inp.value; ch(); });
+    tr.querySelector('[data-h]').onchange = e => { if(e.target.checked) it.hidden = true; else delete it.hidden; ch(); };
+    tr.querySelector('[data-del]').onclick = () => { if(confirm(`Supprimer « ${it.name||'article'} » ?`)){ c.items.splice(+tr.dataset.i,1); ch(); renderEditor(); } };
+    tr.querySelector('[data-up]').onclick = () => moveItem(+tr.dataset.i, -1);
+    tr.querySelector('[data-down]').onclick = () => moveItem(+tr.dataset.i, 1);
+  });
+}
+
+function moveCat(d){ const a = DATA.categories, j = cur + d; if(j<0||j>=a.length) return; [a[cur],a[j]] = [a[j],a[cur]]; cur = j; markDirty(); renderCats(); renderEditor(); }
+function moveItem(i,d){ const a = DATA.categories[cur].items, j = i + d; if(j<0||j>=a.length) return; [a[i],a[j]] = [a[j],a[i]]; markDirty(); renderEditor(); }
+const slug = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+
+$('btnAddCat').onclick = () => {
+  const title = prompt('Nom de la nouvelle catégorie :'); if(!title) return;
+  let id = slug(title) || 'cat'; while(DATA.categories.some(c=>c.id===id)) id += '-2';
+  const group = DATA.categories[cur]?.group || '';
+  const nc = {id, group, title, titleAr:'', image:'', items:[]};
+  DATA.categories.splice(cur+1, 0, nc);
+  cur = DATA.categories.indexOf(nc); markDirty(); renderCats(); renderEditor();
+};
+
+/* ---------------- images ---------------- */
+function pickImage(cb){ const f = $('filePick'); f.value=''; f.onchange = () => f.files[0] && cb(f.files[0]); f.click(); }
+function resize(file, W, H, mode, type){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      let cw = W, ch = H, sx=0, sy=0, sw=img.width, sh=img.height;
+      if(mode==='cover'){
+        const r = Math.max(W/img.width, H/img.height); sw = W/r; sh = H/r; sx = (img.width-sw)/2; sy = (img.height-sh)/2;
+      } else { const r = Math.min(1, W/img.width, H/img.height); cw = Math.round(img.width*r); ch = Math.round(img.height*r); }
+      const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+      const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+      res(cv.toDataURL(type, .85));
+    };
+    img.onerror = () => rej(new Error('Image illisible'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+$('btnLogo').onclick = () => pickImage(async file => {
+  const path = `images/logo-${Date.now()}.png`;
+  const url = await resize(file, 900, 900, 'fit', 'image/png');
+  previews[path] = url; pending[path] = url.split(',')[1]; DATA.settings.logo = path; markDirty(); renderSettings();
+});
+
+/* ---------------- save ---------------- */
+$('btnSave').onclick = async () => {
+  if(!connected()){ alert('Session expirée, reconnectez-vous.'); return; }
+  const btn = $('btnSave'); btn.disabled = true;
+  try{
+    // only upload images still referenced
+    const used = new Set([DATA.settings.logo, ...DATA.categories.map(c=>c.image)]);
+    const paths = Object.keys(pending).filter(p => used.has(p));
+    for(const [n,p] of paths.entries()){
+      status(`Envoi des photos ${n+1}/${paths.length}…`);
+      await putFile(p, pending[p], 'Photo: ' + p);
+      delete pending[p];
+    }
+    status('Enregistrement du menu…');
+    await putFile('menu.json', b64utf8(JSON.stringify(DATA, null, 1)), 'Mise à jour du menu');
+    dirty = false;
+    status('Enregistré ✓ — visible sur le site dans 1 à 2 minutes', 'ok');
+  }catch(e){ status('Erreur : ' + e.message, 'err'); }
+  btn.disabled = false;
+};
+
+/* ---------------- connexion ---------------- */
+function showApp(on){ $('login').hidden = on; $('app').hidden = !on; $('savebar').hidden = !on; $('btnLogout').hidden = !on; }
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  $('loginMsg').textContent = '';
+  if(!CONF.enc){ $('loginMsg').textContent = 'Administration pas encore configurée.'; return; }
+  $('btnLogin').disabled = true; $('btnLogin').textContent = 'Vérification…';
+  try{
+    TOKEN = await ZSecure.decrypt(CONF.enc, $('pwd').value);
+    (($('remember').checked) ? localStorage : sessionStorage).setItem('zargoToken', TOKEN);
+    $('pwd').value = ''; showApp(true); await load();
+  }catch(err){ TOKEN = ''; $('loginMsg').textContent = 'Mot de passe incorrect'; }
+  $('btnLogin').disabled = false; $('btnLogin').textContent = 'Se connecter';
+};
+$('btnLogout').onclick = () => {
+  if(dirty && !confirm('Des modifications ne sont pas enregistrées. Quitter quand même ?')) return;
+  localStorage.removeItem('zargoToken'); sessionStorage.removeItem('zargoToken'); TOKEN = ''; dirty = false; showApp(false);
+};
+
+/* ---------------- init ---------------- */
+(function init(){
+  TOKEN = localStorage.getItem('zargoToken') || sessionStorage.getItem('zargoToken') || '';
+  if(TOKEN && CONF.owner){ showApp(true); load(); } else { showApp(false); setTimeout(() => $('pwd').focus(), 50); }
+})();
+</script>
+</body>
+</html>

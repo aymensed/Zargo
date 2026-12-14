@@ -1,0 +1,432 @@
+{
+ "settings": {
+  "name": "Zargo — زرقو",
+  "logo": "images/banner.webp",
+  "phone": "0553956886",
+  "instagram": "",
+  "tiktok": "",
+  "facebook": "",
+  "footer": "Préparé avec des ingrédients frais et de qualité",
+  "city": "Sétif, DZ",
+  "currency": "DA"
+ },
+ "categories": [
+  {
+   "id": "crepes-morjene",
+   "title": "Crêpes Morjène",
+   "titleAr": "كريب مرجان",
+   "image": "images/crepes-morjene.jpg",
+   "items": [
+    {
+     "name": "Crêpe Choco Noir",
+     "price": "250"
+    },
+    {
+     "name": "Crêpe Choco Blanc",
+     "price": "300"
+    },
+    {
+     "name": "Banane Morjène",
+     "price": "350 / 450"
+    },
+    {
+     "name": "Ananas Morjène",
+     "price": "400"
+    },
+    {
+     "name": "Mangue Morjène",
+     "price": "400"
+    },
+    {
+     "name": "Pêche Morjène",
+     "price": "400"
+    },
+    {
+     "name": "Duo de Fruits",
+     "price": "500"
+    },
+    {
+     "name": "Trio de Fruits",
+     "price": "650"
+    },
+    {
+     "name": "La Zargo (tous les fruits)",
+     "price": "800"
+    },
+    {
+     "name": "Crêpe Tacos",
+     "price": "1000",
+     "badge": "Nouveau"
+    },
+    {
+     "name": "Supplément double choco Morjène",
+     "price": "+100"
+    }
+   ]
+  },
+  {
+   "id": "crepes-nutella",
+   "title": "Crêpes Nutella",
+   "titleAr": "كريب نوتيلا",
+   "image": "images/crepes-nutella.jpg",
+   "items": [
+    {
+     "name": "Crêpe Nutella",
+     "price": "350"
+    },
+    {
+     "name": "Crêpe Pistache",
+     "price": "350"
+    },
+    {
+     "name": "Banane Nutella",
+     "price": "450 / 550"
+    },
+    {
+     "name": "Ananas Nutella",
+     "price": "500"
+    },
+    {
+     "name": "Mangue Nutella",
+     "price": "500"
+    },
+    {
+     "name": "Pêche Nutella",
+     "price": "500"
+    },
+    {
+     "name": "Duo de Fruits Nutella",
+     "price": "600"
+    },
+    {
+     "name": "Trio de Fruits Nutella",
+     "price": "750"
+    },
+    {
+     "name": "La Zargo Nutella (tous les fruits)",
+     "price": "900"
+    },
+    {
+     "name": "Crêpe Tacos Nutella",
+     "price": "1100",
+     "badge": "Nouveau"
+    },
+    {
+     "name": "Supplément double choco Nutella",
+     "price": "+200"
+    }
+   ]
+  },
+  {
+   "id": "kounafa",
+   "title": "Kounafa au fromage",
+   "titleAr": "كنافة بالجبن",
+   "image": "images/kounafa.jpg",
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "items": [
+    {
+     "name": "Simple",
+     "prices": [
+      "450",
+      "550",
+      "800"
+     ],
+     "ar": "عادية"
+    },
+    {
+     "name": "Amande & Noix",
+     "prices": [
+      "600",
+      "700",
+      "1000"
+     ],
+     "ar": "لوز وجوز"
+    },
+    {
+     "name": "Pistache & Cajou",
+     "prices": [
+      "650",
+      "750",
+      "1050"
+     ],
+     "ar": "فستق وكاجو"
+    },
+    {
+     "name": "Optilla",
+     "prices": [
+      "550",
+      "700",
+      "1000"
+     ]
+    },
+    {
+     "name": "Confiture",
+     "prices": [
+      "600",
+      "750",
+      "1050"
+     ],
+     "ar": "مربى"
+    },
+    {
+     "name": "Nutella",
+     "prices": [
+      "700",
+      "800",
+      "1100"
+     ]
+    },
+    {
+     "name": "Supplément fruits",
+     "ar": "إضافة فواكه",
+     "prices": [
+      "+100",
+      "+100",
+      "+200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kounafa-creme",
+   "title": "Kounafa à la crème",
+   "titleAr": "كنافة بالقشطة",
+   "image": "images/kounafa.jpg",
+   "sizes": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "items": [
+    {
+     "name": "Simple",
+     "prices": [
+      "350",
+      "450",
+      "700"
+     ],
+     "ar": "عادية"
+    },
+    {
+     "name": "Amande & Noix",
+     "prices": [
+      "500",
+      "600",
+      "900"
+     ],
+     "ar": "لوز وجوز"
+    },
+    {
+     "name": "Pistache & Cajou",
+     "prices": [
+      "550",
+      "650",
+      "950"
+     ],
+     "ar": "فستق وكاجو"
+    },
+    {
+     "name": "Optilla",
+     "prices": [
+      "450",
+      "600",
+      "900"
+     ]
+    },
+    {
+     "name": "Confiture",
+     "prices": [
+      "500",
+      "650",
+      "900"
+     ],
+     "ar": "مربى"
+    },
+    {
+     "name": "Nutella",
+     "prices": [
+      "600",
+      "700",
+      "1000"
+     ]
+    },
+    {
+     "name": "Supplément fruits",
+     "ar": "إضافة فواكه",
+     "prices": [
+      "+100",
+      "+100",
+      "+200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pancakes",
+   "title": "Pancakes",
+   "titleAr": "بان كيك",
+   "image": "images/pancakes.jpg",
+   "items": [
+    {
+     "name": "Box 20 pièces",
+     "price": "400"
+    },
+    {
+     "name": "Box 20 pièces + Banane",
+     "price": "500"
+    },
+    {
+     "name": "Box 30 pièces",
+     "price": "600"
+    },
+    {
+     "name": "Box 30 pièces + Banane",
+     "price": "750"
+    },
+    {
+     "name": "Box 40 pièces",
+     "price": "800"
+    },
+    {
+     "name": "Box 40 pièces + Banane",
+     "price": "1000"
+    },
+    {
+     "name": "Pancake à l'unité",
+     "price": "20"
+    }
+   ]
+  },
+  {
+   "id": "supplements",
+   "title": "Suppléments",
+   "titleAr": "إضافات",
+   "image": "",
+   "items": [
+    {
+     "name": "Crunchy",
+     "price": "+100"
+    },
+    {
+     "name": "Raffaello",
+     "price": "+100"
+    },
+    {
+     "name": "Caramel",
+     "price": "+100"
+    },
+    {
+     "name": "Fraise",
+     "price": "+100"
+    },
+    {
+     "name": "Morjène",
+     "price": "+100"
+    },
+    {
+     "name": "Nutella",
+     "price": "+200"
+    },
+    {
+     "name": "Pistache",
+     "price": "+200"
+    },
+    {
+     "name": "Nutella Barre",
+     "price": "+150"
+    }
+   ],
+   "note": "Valables pour les crêpes et les pancakes."
+  },
+  {
+   "id": "jus",
+   "title": "Jus Pressés",
+   "titleAr": "عصائر طبيعية",
+   "image": "images/jus.jpg",
+   "items": [
+    {
+     "name": "Orange Pressée",
+     "price": ""
+    },
+    {
+     "name": "Citron Menthe",
+     "price": ""
+    },
+    {
+     "name": "Fraise",
+     "price": ""
+    },
+    {
+     "name": "Ananas",
+     "price": ""
+    },
+    {
+     "name": "Mangue",
+     "price": ""
+    },
+    {
+     "name": "Cocktail Zargo",
+     "price": ""
+    }
+   ]
+  },
+  {
+   "id": "cheesecake",
+   "title": "Cheesecake",
+   "titleAr": "تشيز كيك",
+   "image": "images/cheesecake.jpg",
+   "items": [
+    {
+     "name": "Cheesecake Nature",
+     "price": ""
+    },
+    {
+     "name": "Cheesecake Fruits Rouges",
+     "price": ""
+    },
+    {
+     "name": "Cheesecake Caramel",
+     "price": ""
+    },
+    {
+     "name": "Cheesecake Pistache",
+     "price": ""
+    },
+    {
+     "name": "Cheesecake Nutella",
+     "price": ""
+    }
+   ]
+  },
+  {
+   "id": "tiramisu",
+   "title": "Tiramisu",
+   "titleAr": "تيراميسو",
+   "image": "",
+   "hidden": true,
+   "items": [
+    {
+     "name": "Tiramisu",
+     "price": ""
+    }
+   ]
+  },
+  {
+   "id": "gelato",
+   "title": "Gelato",
+   "titleAr": "جيلاتو",
+   "image": "",
+   "hidden": true,
+   "items": [
+    {
+     "name": "Gelato",
+     "price": ""
+    }
+   ]
+  }
+ ]
+}
