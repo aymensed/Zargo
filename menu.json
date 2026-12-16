@@ -2,13 +2,19 @@
  "settings": {
   "name": "Zargo — زرقو",
   "logo": "images/banner.webp",
-  "phone": "0553956886",
   "instagram": "",
   "tiktok": "",
   "facebook": "",
   "footer": "Préparé avec des ingrédients frais et de qualité",
   "city": "Sétif, DZ",
-  "currency": "DA"
+  "currency": "DA",
+  "phones": [
+   {
+    "number": "0553956886",
+    "whatsapp": true
+   }
+  ],
+  "maps": "https://maps.app.goo.gl/k5FA4HestNGJBCkw5"
  },
  "categories": [
   {
@@ -62,7 +68,8 @@
      "name": "Supplément double choco Morjène",
      "price": "+100"
     }
-   ]
+   ],
+   "showExtras": true
   },
   {
    "id": "crepes-nutella",
@@ -115,7 +122,8 @@
      "name": "Supplément double choco Nutella",
      "price": "+200"
     }
-   ]
+   ],
+   "showExtras": true
   },
   {
    "id": "kounafa",
@@ -299,48 +307,8 @@
      "name": "Pancake à l'unité",
      "price": "20"
     }
-   ]
-  },
-  {
-   "id": "supplements",
-   "title": "Suppléments",
-   "titleAr": "إضافات",
-   "image": "",
-   "items": [
-    {
-     "name": "Crunchy",
-     "price": "+100"
-    },
-    {
-     "name": "Raffaello",
-     "price": "+100"
-    },
-    {
-     "name": "Caramel",
-     "price": "+100"
-    },
-    {
-     "name": "Fraise",
-     "price": "+100"
-    },
-    {
-     "name": "Morjène",
-     "price": "+100"
-    },
-    {
-     "name": "Nutella",
-     "price": "+200"
-    },
-    {
-     "name": "Pistache",
-     "price": "+200"
-    },
-    {
-     "name": "Nutella Barre",
-     "price": "+150"
-    }
    ],
-   "note": "Valables pour les crêpes et les pancakes."
+   "showExtras": true
   },
   {
    "id": "jus",
@@ -427,6 +395,40 @@
      "price": ""
     }
    ]
+  }
+ ],
+ "extras": [
+  {
+   "name": "Crunchy",
+   "price": "+100"
+  },
+  {
+   "name": "Raffaello",
+   "price": "+100"
+  },
+  {
+   "name": "Caramel",
+   "price": "+100"
+  },
+  {
+   "name": "Fraise",
+   "price": "+100"
+  },
+  {
+   "name": "Morjène",
+   "price": "+100"
+  },
+  {
+   "name": "Nutella",
+   "price": "+200"
+  },
+  {
+   "name": "Pistache",
+   "price": "+200"
+  },
+  {
+   "name": "Nutella Barre",
+   "price": "+150"
   }
  ]
 }
