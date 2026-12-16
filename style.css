@@ -88,6 +88,13 @@ table.sizes td{padding:12px 4px;border-top:1px dashed var(--line);text-align:cen
 table.sizes td:first-child{text-align:left;font-weight:600;color:var(--brown)}
 table.sizes td:first-child small{display:block;font:500 .95rem "Noto Naskh Arabic",serif;color:var(--brown-soft)}
 
+.extras{margin-top:16px;padding:12px 16px 6px;border-radius:16px;background:var(--beige);border:1.5px dashed rgba(90,45,20,.28)}
+.extras h3{font:700 1.15rem "Playfair Display",serif;color:var(--brown);margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.extras h3 span{font:700 1rem "Noto Naskh Arabic",serif;color:var(--brown-soft)}
+.xrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dotted rgba(90,45,20,.25);font-size:.95rem}
+.xrow:last-child{border-bottom:none}
+.xrow small{font:500 .9rem "Noto Naskh Arabic",serif;color:var(--brown-soft)}
+.xrow b{color:var(--brown);white-space:nowrap}
 .note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--beige);color:var(--brown);font-size:.9rem;border-left:4px solid var(--gold)}
 .empty-msg{padding:30px;text-align:center;color:var(--brown-soft)}
 
@@ -99,5 +106,16 @@ table.sizes td:first-child small{display:block;font:500 .95rem "Noto Naskh Arabi
 .socials svg{width:24px;height:24px}
 .wa{display:inline-flex;align-items:center;gap:8px;color:var(--white);font-weight:700;font-size:1.15rem;text-decoration:none;margin-bottom:10px}
 .wa svg{width:22px;height:22px}
+.maps-btn{display:inline-flex;align-items:center;gap:8px;background:var(--beige);color:var(--brown);font-weight:700;font-size:1.05rem;text-decoration:none;padding:12px 22px;border-radius:999px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
+.maps-btn:hover{transform:translateY(-2px)}
+.maps-btn svg{width:22px;height:22px}
+.maps-btn span{font-family:"Noto Naskh Arabic",serif;font-weight:500}
+.phones{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:14px}
+.phone{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.phone .plabel{font-size:.8rem;opacity:.8}
+.phone .tel{display:inline-flex;align-items:center;gap:8px;color:var(--white);font-weight:700;font-size:1.15rem;text-decoration:none}
+.phone .tel svg{width:20px;height:20px}
+.wa-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff}
+.wa-btn svg{width:20px;height:20px}
 .footer .small{font-size:.85rem;opacity:.85}
 .loading{padding:80px 20px;text-align:center;color:var(--brown-soft)}

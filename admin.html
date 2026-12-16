@@ -71,6 +71,9 @@ td.act{white-space:nowrap}
 .cat{cursor:grab}
 .sortable-ghost{opacity:.35}
 .sortable-chosen{box-shadow:0 6px 18px rgba(59,28,12,.2)}
+.phone-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.phone-row input[type=text]{flex:1;min-width:140px}
+.phone-row .wa-chk{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;color:var(--brown-dark)}
 .tip{font-size:.82rem;color:#8a5a3c;margin:4px 0 10px}
 </style>
 </head>
@@ -101,7 +104,7 @@ td.act{white-space:nowrap}
     <h2>1. Informations & réseaux sociaux <span class="ar">المعلومات والروابط</span></h2>
     <div class="grid">
       <div><label>Nom affiché</label><input type="text" data-s="name" /></div>
-      <div><label>Téléphone / WhatsApp</label><input type="text" data-s="phone" /></div>
+      <div><label>Lien Google Maps (localisation) <span class="ar">رابط الموقع</span></label><input type="url" data-s="maps" placeholder="https://maps.app.goo.gl/…" /></div>
       <div><label>Lien Instagram</label><input type="url" data-s="instagram" placeholder="https://instagram.com/…" /></div>
       <div><label>Lien TikTok</label><input type="url" data-s="tiktok" placeholder="https://tiktok.com/@…" /></div>
       <div><label>Lien Facebook</label><input type="url" data-s="facebook" placeholder="https://facebook.com/…" /></div>
@@ -109,6 +112,10 @@ td.act{white-space:nowrap}
       <div><label>Monnaie</label><input type="text" data-s="currency" /></div>
       <div><label>Phrase du bas de page</label><input type="text" data-s="footer" /></div>
     </div>
+    <label style="margin-top:14px">Numéros de téléphone <span class="ar">أرقام الهاتف</span></label>
+    <div id="phonesList"></div>
+    <button class="ghost small" id="addPhone" style="margin-top:8px">+ Ajouter un numéro <span class="ar">زيد رقم</span></button>
+    <p class="hint">Cochez « WhatsApp » si le numéro est aussi sur WhatsApp. Pour Maps : ouvrez la boutique dans Google Maps → Partager → Copier le lien, puis collez-le ici.</p>
     <div class="photo" style="margin-top:12px">
       <img id="logoPrev" style="width:140px;aspect-ratio:auto;object-fit:contain;background:var(--beige-light)" />
       <div>
@@ -120,7 +127,17 @@ td.act{white-space:nowrap}
 
   <!-- catégories -->
   <div class="card">
-    <h2>2. Catégories <span class="ar">الأصناف</span></h2>
+    <h2>2. Suppléments <span class="ar">الإضافات</span></h2>
+    <p class="tip">Une seule liste, affichée en bas des catégories cochées « Afficher les suppléments » (crêpes, pancakes…). <span class="ar">قائمة وحدة تبان تحت الأصناف اللي تختارهم</span></p>
+    <table class="items-table" id="extrasTable">
+      <thead><tr><th></th><th>Nom</th><th>Nom arabe</th><th>Prix</th><th>Masqué</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button class="ghost" id="addExtra" style="margin-top:12px">+ Ajouter un supplément <span class="ar">زيد إضافة</span></button>
+  </div>
+
+  <div class="card">
+    <h2>3. Catégories <span class="ar">الأصناف</span></h2>
     <div class="cats" id="cats"></div>
     <p class="tip">↔ Glissez les catégories pour changer leur ordre. <span class="ar">اسحب الأصناف باش تبدّل الترتيب</span></p>
     <button class="ghost" id="btnAddCat">+ Ajouter une catégorie <span class="ar">زيد صنف</span></button>
@@ -136,7 +153,7 @@ td.act{white-space:nowrap}
 </div>
 <input type="file" id="filePick" accept="image/*" hidden />
 
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
 <script src="secure.js"></script>
 <script src="sortable.min.js"></script>
 <script>
@@ -184,7 +201,11 @@ async function load(){
     if(!f) throw new Error('menu.json introuvable');
     DATA = JSON.parse(utf8b64(f.content));
     DATA.settings ||= {}; DATA.categories ||= [];
-    cur = 0; dirty = false; renderAll(); status('Menu à jour ✓', 'ok');
+    const mx = migrateExtras(), mp = migratePhones(), migrated = mx || mp;
+    cur = 0; dirty = migrated; renderAll();
+    if(mx) status('Suppléments déplacés sous les crêpes et pancakes — cliquez « Enregistrer »', 'err');
+    else if(mp) status('Téléphone converti en liste de numéros — cliquez « Enregistrer »', 'err');
+    else status('Menu à jour ✓', 'ok');
   }catch(e){
     if(/^40[13]/.test(e.message)){ localStorage.removeItem('zargoToken'); sessionStorage.removeItem('zargoToken'); TOKEN=''; showApp(false); $('loginMsg').textContent = 'Accès expiré : contactez l\'administrateur du site.'; return; }
     status('Erreur : ' + e.message, 'err');
@@ -194,7 +215,51 @@ async function load(){
 /* ---------------- render ---------------- */
 const imgSrc = p => previews[p] || p;
 
-function renderAll(){ renderSettings(); renderCats(); renderEditor(); }
+function renderAll(){ renderSettings(); renderExtras(); renderCats(); renderEditor(); }
+
+/* ---------------- suppléments communs ---------------- */
+function migrateExtras(){
+  // ancienne version : une catégorie « Suppléments » séparée -> liste commune
+  if(DATA.extras) return false;
+  const i = DATA.categories.findIndex(c => c.id === 'supplements');
+  if(i < 0){ DATA.extras = []; return false; }
+  DATA.extras = (DATA.categories[i].items || []).map(({name, ar, price, hidden}) => ({name, ...(ar?{ar}:{}), price: price || '', ...(hidden?{hidden}:{})}));
+  DATA.categories.splice(i, 1);
+  DATA.categories.forEach(c => { if(/crepes|pancake/.test(c.id)) c.showExtras = true; });
+  return true;
+}
+function renderExtras(){
+  const tb = $('extrasTable').querySelector('tbody');
+  DATA.extras ||= [];
+  tb.innerHTML = DATA.extras.map((x,i) => `
+    <tr data-i="${i}">
+      <td class="handle"><span class="drag" title="Glisser">⠿</span></td>
+      <td class="full"><input type="text" data-f="name" value="${esc(x.name)}" placeholder="ex: Crunchy" /></td>
+      <td class="full"><input type="text" data-f="ar" class="ar" value="${esc(x.ar)}" placeholder="الاسم" /></td>
+      <td><input type="text" data-f="price" value="${esc(x.price)}" placeholder="ex: +100" /></td>
+      <td><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-h ${x.hidden?'checked':''}/> masquer</label></td>
+      <td class="act full"><button class="ghost small" data-up>↑</button> <button class="ghost small" data-down>↓</button> <button class="danger small" data-del>Supprimer</button></td>
+    </tr>`).join('');
+  tb.querySelectorAll('tr').forEach(tr => {
+    const i = +tr.dataset.i, x = DATA.extras[i];
+    tr.querySelectorAll('[data-f]').forEach(inp => inp.oninput = () => { const v = inp.value; if(!v && inp.dataset.f === 'ar') delete x.ar; else x[inp.dataset.f] = v; markDirty(); });
+    tr.querySelector('[data-h]').onchange = e => { if(e.target.checked) x.hidden = true; else delete x.hidden; markDirty(); };
+    tr.querySelector('[data-del]').onclick = () => { if(confirm(`Supprimer « ${x.name||'supplément'} » ?`)){ DATA.extras.splice(i,1); markDirty(); renderExtras(); } };
+    const mv = d => { const j = i + d; if(j<0||j>=DATA.extras.length) return; [DATA.extras[i],DATA.extras[j]] = [DATA.extras[j],DATA.extras[i]]; markDirty(); renderExtras(); };
+    tr.querySelector('[data-up]').onclick = () => mv(-1);
+    tr.querySelector('[data-down]').onclick = () => mv(1);
+  });
+  if(window.Sortable && !tb._sortable){
+    tb._sortable = Sortable.create(tb, {animation:150, handle:'.drag', onEnd(){
+      const order = [...tb.querySelectorAll('tr')].map(tr => +tr.dataset.i);
+      DATA.extras = order.map(i => DATA.extras[i]); markDirty(); renderExtras();
+    }});
+  }
+}
+$('addExtra').onclick = () => {
+  DATA.extras ||= []; DATA.extras.push({name:'', price:''}); markDirty(); renderExtras();
+  const rows = $('extrasTable').querySelectorAll('tbody tr'); rows[rows.length-1]?.querySelector('[data-f=name]')?.focus();
+};
 
 function renderSettings(){
   document.querySelectorAll('[data-s]').forEach(inp => {
@@ -202,7 +267,38 @@ function renderSettings(){
     inp.oninput = () => { DATA.settings[inp.dataset.s] = inp.value; markDirty(); };
   });
   $('logoPrev').src = imgSrc(DATA.settings.logo || 'images/logo.webp');
+  renderPhones();
 }
+
+/* ---------------- téléphones (plusieurs numéros) ---------------- */
+function migratePhones(){
+  const s = DATA.settings;
+  if(Array.isArray(s.phones)) return false;
+  s.phones = s.phone ? [{number: s.phone, whatsapp: true}] : [];
+  delete s.phone;
+  return !!s.phones.length;
+}
+function renderPhones(){
+  const s = DATA.settings; s.phones ||= [];
+  const box = $('phonesList');
+  box.innerHTML = s.phones.length ? s.phones.map((p,i) => `
+    <div class="phone-row" data-i="${i}">
+      <input type="text" data-p="number" inputmode="tel" value="${esc(p.number)}" placeholder="ex: 0555 12 34 56" />
+      <input type="text" data-p="label" value="${esc(p.label)}" placeholder="Libellé (optionnel) ex: Livraison" style="max-width:220px" />
+      <label class="wa-chk"><input type="checkbox" data-wa ${p.whatsapp?'checked':''}/> WhatsApp</label>
+      <button class="danger small" data-del>✕</button>
+    </div>`).join('') : '<p class="hint" style="margin:0 0 4px">Aucun numéro.</p>';
+  box.querySelectorAll('.phone-row').forEach(row => {
+    const p = s.phones[+row.dataset.i];
+    row.querySelectorAll('[data-p]').forEach(inp => inp.oninput = () => { if(inp.value) p[inp.dataset.p] = inp.value; else delete p[inp.dataset.p]; markDirty(); });
+    row.querySelector('[data-wa]').onchange = e => { if(e.target.checked) p.whatsapp = true; else delete p.whatsapp; markDirty(); };
+    row.querySelector('[data-del]').onclick = () => { s.phones.splice(+row.dataset.i,1); markDirty(); renderPhones(); };
+  });
+}
+$('addPhone').onclick = () => {
+  DATA.settings.phones ||= []; DATA.settings.phones.push({number:'', whatsapp:true}); markDirty(); renderPhones();
+  const rows = $('phonesList').querySelectorAll('.phone-row'); rows[rows.length-1]?.querySelector('input')?.focus();
+};
 
 function renderCats(){
   let last = null, html = '';
@@ -244,6 +340,7 @@ function renderEditor(){
 
     </div>
     <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:.9rem;color:var(--brown-dark)"><input type="checkbox" id="cHidden" ${c.hidden?'checked':''}/> Masquer cette catégorie sur le site <span class="ar">خبّي هاد الصنف</span></label>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.9rem;color:var(--brown-dark)"><input type="checkbox" id="cExtras" ${c.showExtras?'checked':''}/> Afficher les suppléments en bas de cette catégorie <span class="ar">بيّن الإضافات تحت هاد الصنف</span></label>
     <label>Note sous la liste (suppléments…)</label><textarea id="cNote">${esc(c.note)}</textarea>
     <div class="row" style="margin:10px 0 16px">
       <button class="danger small" id="cDel">🗑 Supprimer la catégorie</button>
@@ -273,6 +370,7 @@ function renderEditor(){
   $('cTitleAr').oninput = e => { c.titleAr = e.target.value; ch(); };
   $('cNote').oninput = e => { c.note = e.target.value; ch(); };
   $('cHidden').onchange = e => { if(e.target.checked) c.hidden = true; else delete c.hidden; ch(); renderCats(); };
+  $('cExtras').onchange = e => { if(e.target.checked) c.showExtras = true; else delete c.showExtras; ch(); };
   $('cSizes').onchange = e => {
     const sizes = e.target.value.split(',').map(s=>s.trim()).filter(Boolean);
     const was = c.sizes && c.sizes.length;
